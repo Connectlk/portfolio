@@ -1,0 +1,146 @@
+import React, { useState } from "react";
+import { HeroSectionData, Socialicons } from "../../DynamicData/HeroSection";
+import { Link, NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+const navItems = [
+  { path: "/", label: "Home" },
+  { path: "/features", label: "Features" },
+  { path: "/skills", label: "Skills" },
+  { path: "/experience", label: "Experience" },
+  { path: "/projects", label: "Projects" }, 
+  { path: "/cv", label: "Resume" },
+  { path: "/contact", label: "Contact" },
+];
+
+const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
+  const closeMenu = () => setIsMenuOpen(false);
+
+  const linkClass = ({ isActive }) =>
+    `text-sm uppercase cursor-pointer transition-colors ${
+      isActive ? "text-yellow-500" : "text-[#C5D0DE] hover:text-yellow-500"
+    }`;
+
+  return (
+    <nav className="bg-[#212428] text-white p-4 fixed w-full top-0 z-10 shadow-lg">
+      <div className="container lg:px-12 mx-auto flex justify-between items-center">
+        <div
+          className="cursor-pointer flex items-center gap-3"
+          onClick={() => navigate("/")}
+        >
+          {/* Logo wrapper */}
+          <div className="w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center">
+            <img
+              src="/images/1715787104856.jpeg"
+              alt="user image"
+              className="w-12 h-12 rounded-full object-cover"
+            />
+          </div>
+
+          {/* Brand text */}
+          <span className="text-[#C5D0DE] font-medium tracking-wide">
+            PORTFOLIO
+          </span>
+        </div>
+
+        {/* Desktop Menu */}
+        <ul className="hidden md:flex space-x-6">
+          {navItems.map((item) => (
+            <li key={item.path}>
+              <NavLink
+                to={item.path}
+                className={linkClass}
+                end={item.path === "/"}
+              >
+                {item.label }
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <Link
+          to="/cv"
+          className="bg-[#212428] border border-gray-800 hover:text-yellow-500 hidden md:block shadow-[0_2px_1px_0px_rgba(255,255,255,0.1)] p-4 rounded-lg transition-transform duration-300 transform hover:translate-y-[-3px] px-8 py-2 text-yellow-500 text-sm"
+        >
+          Resume
+        </Link>
+
+        {/* Mobile Menu Button */}
+        <div className="md:hidden flex items-center">
+          <button
+            onClick={toggleMenu}
+            className="text-yellow-500 p-4 rounded-lg transition-transform duration-300 transform hover:translate-y-[-3px] text-2xl"
+          >
+            ☰ {/* Hamburger Menu Icon */}
+          </button>
+        </div>
+      </div>
+
+      {/* Sliding Mobile Menu */}
+      <div
+        className={`fixed top-0 left-0 w-full h-full bg-[#212428] text-white  p-4 overflow-auto transform transition-all duration-500 ease-in-out 
+          ${isMenuOpen ? "translate-x-0" : "-translate-x-full"} md:hidden`}
+      >
+        <div className="flex justify-between items-start  ">
+          <div className="">
+            <div className="">
+              <img
+                src="/images/1715787104856.jpeg"
+                alt="user image"
+                className="w-16 h-16 rounded-full border-2 border-gray-500 shadow-[0_4px_6px_rgba(0,0,0,0.1)]"
+              />
+            </div>
+
+            <p className="py-2 text-lg text-gray-400 ">
+              inbio is a personal portfolio template. You can customize all.
+            </p>
+          </div>
+          <button onClick={toggleMenu} className="text-yellow-500 text-3xl">
+            ×
+          </button>
+        </div>
+        <div className="mt-6 h-[0.5px] bg-gray-600"></div>
+
+        <ul className="flex flex-col items-start  space-y-6 text-lg  text-yellow-500 mt-10">
+          {navItems.map((item) => (
+            <li key={item.path}>
+              <NavLink
+                to={item.path}
+                className={linkClass}
+                end={item.path === "/"}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-12 h-[0.5px] bg-gray-600"></div>
+        <div className="py-12">
+          <p className="text-gray-400 text-lg  text-start mb-12">
+            {HeroSectionData.facebookicon}
+          </p>
+          <div className="flex md:gap-6 gap-12">
+            {Socialicons.map((icon) => (
+              <a
+                key={icon.id}
+                target="_blank"
+                rel="noreferrer noopener"
+                href={icon.to}
+                className="bg-[#212428] border border-gray-800 hover:text-yellow-500 text-[#C5D0DE] shadow-[0_4px_6px_0px_rgba(255,255,255,0.1)] p-3 rounded-lg transition-transform duration-300 transform hover:translate-y-[-3px]"
+              >
+                {icon.svg}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
+
+ 

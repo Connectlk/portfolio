@@ -1,0 +1,41 @@
+{
+  "header": {
+    "eyebrow": "Experience & Education",
+    "title": "Career Timeline"
+  },
+  "experience": [
+    {
+      "duration": "Jul 2023 - Present",
+      "role": "Full Stack Developer",
+      "company": "Lytechx Digital Pvt. Ltd · Jaipur",
+      "summary": "Full-time · 2 yrs 8 mos"
+    },
+    {
+      "duration": "Jan 2023 - Jul 2023",
+      "role": "Full Stack Developer",
+      "company": "DotStark Technologies Pvt. Ltd · Jaipur",
+      "summary": "Full-time · 6 mos"
+    }
+  ],
+
+  "education": [
+    {
+      "duration": "2021 - 2023",
+      "degree": "B.S.c. in Mathematics",
+      "school": "University of Rajasthan, Jaipur · Rajasthan",
+      "notes": " Percentage - 60.40% "
+    },
+    {
+      "duration": "2020",
+      "degree": "12th",
+      "school": "Agdiram Sr. Sec. School, Jaipur· RBSE",
+      "notes": "Percentage - 64.83%"
+    },
+    {
+      "duration": "2018",
+      "degree": "10th",
+      "school": "Gopesh Sr. Sec. School, Jaipur· RBSE",
+      "notes": "Percentage - 70%"
+    }
+  ]
+}
